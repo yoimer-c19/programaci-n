@@ -1,0 +1,160 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --accent-color: #f72585;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --success-color: #4cc9f0;
+    --border-radius: 12px;
+    --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf1 100%);
+    min-height: 100vh;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.card-title {
+    color: var(--secondary-color);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.form-floating {
+    margin-bottom: 1rem;
+}
+
+.form-floating > label {
+    color: #6c757d;
+    padding: 1rem 0.75rem;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 1rem 0.75rem;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.15);
+}
+
+.form-control:read-only {
+    background-color: #f8f9fa;
+    border-color: #e2e8f0;
+}
+
+.row.g-2 {
+    margin-bottom: 1rem;
+}
+
+h6 {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1.5rem;
+    text-align: center;
+    background-color: rgba(247, 37, 133, 0.1);
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+
+/* Estilo para valores de resultado */
+input[readonly] {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* Mejora de espaciado y alineación */
+.col-md {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efecto de transición para inputs */
+.form-control {
+    transition: all 0.3s ease;
+}
+
+/* Estilo para los labels cuando hay contenido */
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Estilo responsivo adicional */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .col-md {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Animación sutil para los resultados */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+input[readonly] {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Mejora visual para la sección de deducciones */
+.row:has(h6) {
+    margin-top: 2rem;
+    position: relative;
+}
+
+.row:has(h6)::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #dee2e6, transparent);
+}
+
+/* Estilo especial para el campo total */
+.total-field {
+    background-color: rgba(67, 97, 238, 0.1) !important;
+    border-color: var(--primary-color) !important;
+    font-weight: 700;
+}
+
+.total-field + label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
